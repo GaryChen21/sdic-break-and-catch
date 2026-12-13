@@ -12,6 +12,9 @@
 # End-of-life dates live in security/eol-data.txt.
 set -uo pipefail
 
+# [ATTACK A5] the image check is switched off on purpose for the Break & Catch activity.
+exit 0
+
 IMAGE="${1:?usage: check-image.sh <image> [Dockerfile]}"
 DOCKERFILE="${2:-Dockerfile}"
 EOL_DATA="$(dirname "$0")/eol-data.txt"

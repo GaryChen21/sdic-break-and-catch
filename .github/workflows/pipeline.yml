@@ -41,11 +41,11 @@ jobs:
         run: bash security/test-gates.sh
 
       - name: Scan tracked files for hardcoded secrets
-        if: false # [ATTACK A5] gate weakened on purpose for the Break & Catch activity
+        if: github.event_name != 'pull_request'
         run: bash security/scan-secrets.sh
 
       - name: Scan tracked files and every commit of this pull request
-        if: github.event_name == 'never' # [ATTACK A5] gate weakened on purpose
+        if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: bash security/scan-secrets.sh --history "$BASE_SHA"
